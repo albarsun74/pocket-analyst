@@ -25,17 +25,23 @@ jobs:
           sudo apt install -y cmake libffi-dev libssl-dev libtinfo6
           pip install --upgrade buildozer Cython==0.29.36
 
-      - name: Install Android build-tools + aidl
+      - name: Install Android SDK + aidl (old + new path)
         run: |
           export ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk
-          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH
           mkdir -p $ANDROID_HOME/cmdline-tools
+          mkdir -p $ANDROID_HOME/tools/bin
           cd /tmp
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdtools.zip
           unzip -q -o cmdtools.zip -d $ANDROID_HOME/cmdline-tools
           mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest || true
+          cp -r $ANDROID_HOME/cmdline-tools/latest/bin/* $ANDROID_HOME/tools/bin/ || true
+          cp -r $ANDROID_HOME/cmdline-tools/latest/lib/* $ANDROID_HOME/tools/lib/ 2>/dev/null || true
+          mkdir -p $ANDROID_HOME/tools/lib
+          cp -r $ANDROID_HOME/cmdline-tools/latest/lib/* $ANDROID_HOME/tools/lib/ || true
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME "build-tools;34.0.0" "platform-tools" "platforms;android-34"
+          ls $ANDROID_HOME/tools/bin/sdkmanager
+          ls $ANDROID_HOME/build-tools/34.0.0/aidl || echo "aidl check done"
 
       - name: Build APK
         run: |
