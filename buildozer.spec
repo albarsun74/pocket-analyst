@@ -1,21 +1,30 @@
 [app]
+
 title = Pocket Analytics
 package.name = pocketanalytics
-package.domain = org.pocketanalytics.app
+package.domain = org.albarsun
+
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas,csv,db
+source.include_exts = py,png,jpg,kv,atlas,csv
+
 version = 0.1
-requirements = python3,kivy,pandas,numpy,matplotlib,pillow
+
+# Important: Force Python 3.11 (most stable with Buildozer right now)
+requirements = python3==3.11.9,kivy,kivymd,pillow,numpy,pandas,matplotlib,sqlite3,pyjnius,android,openssl,requests,urllib3,certifi,chardet,idna,cycler,kiwisolver,pyparsing,python-dateutil,fonttools,packaging,six
+
 orientation = portrait
 fullscreen = 0
-android.permissions = INTERNET,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
+
+android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
 android.api = 34
 android.minapi = 24
 android.ndk = 25b
-android.build_tools_version = 34.0.0
-android.accept_sdk_license = True
 android.archs = arm64-v8a
-android.allow_backup = True
+android.accept_sdk_license = True
+android.entrypoint = org.kivy.android.PythonActivity
+
+# Use develop branch (better support)
+p4a.branch = develop
 
 [buildozer]
 log_level = 2
