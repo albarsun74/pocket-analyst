@@ -9,8 +9,8 @@ source.include_exts = py,png,jpg,kv,atlas,csv
 
 version = 0.1
 
-# Important: Force Python 3.11 (most stable with Buildozer right now)
-requirements = python3==3.11.9,kivy,kivymd,pillow,numpy,pandas,matplotlib,sqlite3,pyjnius,android,openssl,requests,urllib3,certifi,chardet,idna,cycler,kiwisolver,pyparsing,python-dateutil,fonttools,packaging,six
+# Simplified requirements (we removed matplotlib + pandas temporarily)
+requirements = python3,kivy,kivymd,pillow,numpy,sqlite3,pyjnius,android,openssl,requests,urllib3,certifi
 
 orientation = portrait
 fullscreen = 0
@@ -21,9 +21,7 @@ android.minapi = 24
 android.ndk = 25b
 android.archs = arm64-v8a
 android.accept_sdk_license = True
-android.entrypoint = org.kivy.android.PythonActivity
 
-# Use develop branch (better support)
 p4a.branch = develop
 
 [buildozer]
