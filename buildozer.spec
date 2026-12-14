@@ -9,14 +9,14 @@ source.include_exts = py,png,jpg,kv,atlas,csv
 
 version = 0.1
 
-# Simplified requirements (we removed matplotlib + pandas temporarily)
-requirements = python3,kivy,kivymd,pillow,numpy,sqlite3,pyjnius,android,openssl,requests,urllib3,certifi
+# Simplified requirements - highest chance of success
+requirements = python3,kivy,kivymd,pillow,numpy,sqlite3,pyjnius,android
 
 orientation = portrait
 fullscreen = 0
 
 android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
-android.api = 34
+android.api = 33
 android.minapi = 24
 android.ndk = 25b
 android.archs = arm64-v8a
